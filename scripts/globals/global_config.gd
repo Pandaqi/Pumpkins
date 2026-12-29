@@ -133,7 +133,7 @@ func update_config_val(data, new_val):
 
 func get_config_val(sec, nm):
 	# get known value from config file
-	var known_val = config.get_value(sec, nm, null)
+	var known_val = config.get_value(sec, nm) if config.has_section_key(sec, nm) else null
 	if known_val != null: return known_val
 	
 	# doesn't exist? check if settings has a default value, return that
